@@ -67,7 +67,24 @@ def compile_target(target, executable, output):
     destination.write_bytes(data)
     return {"filename":filename, **record, "sha256":sha256(data), **info, "policy_checks":policy}
 
-def package(output, records):
+def assembler_provenance(executable, bootstrapped):
+    """Identify the entry point actually run, without attributing an external file.
+
+    Only ensure_assembler() verifies the pinned original Windows distribution.
+    A caller-supplied executable can be a wrapper or another assembler; its hash
+    identifies that entry point, not any program a wrapper launches.
+    """
+    return {
+        "assembler": "ASEM-51 1.3" if bootstrapped else "caller-supplied executable",
+        "assembler_archive_sha256": ARCHIVE_SHA256 if bootstrapped else None,
+        "assembler_entrypoint": {
+            "filename": executable.name,
+            "sha256": sha256(executable.read_bytes()),
+            "source": "verified-bootstrap" if bootstrapped else "external",
+        },
+    }
+
+def package(output, records, provenance):
     version = json.loads((ROOT / "project.json").read_text())["version"]
     checksums = "\n".join(item["sha256"] + "  hex/" + item["filename"] for item in records) + "\n"
     (output / "SHA256SUMS").write_text(checksums, encoding="ascii", newline="\n")
@@ -79,7 +96,7 @@ def package(output, records):
         "firmware":"Compasless SROT ESC", "version":version, "source_built":True,
         "hardware_qualified":False, "operating_mode":"3D only", "source_commit":commit, "source_dirty":dirty,
         "source_files":source, "build_tools":tool_sources,
-        "assembler":"ASEM-51 1.3", "assembler_archive_sha256":ARCHIVE_SHA256, "targets":records})
+        **provenance, "targets":records})
     archive = output / ("Compasless-SROT-ESC-v" + version + ".zip")
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
         for path in [output/"SHA256SUMS", output/"build-manifest.json",
@@ -97,7 +114,7 @@ def main():
     selection.add_argument("--target", help="Exact layout_MCU_deadtime_PWM, e.g. A_H_5_48")
     selection.add_argument("--all", action="store_true")
     selection.add_argument("--list", action="store_true")
-    parser.add_argument("--assembler", type=Path, help="Optional original ASEMW.EXE path")
+    parser.add_argument("--assembler", type=Path, help="Optional caller-supplied assembler executable path")
     parser.add_argument("--output", type=Path, default=ROOT/"build")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
@@ -113,6 +130,7 @@ def main():
     executable = args.assembler or ensure_assembler()
     if not executable.is_file():
         parser.error("ASEMW.EXE not found")
+    provenance = assembler_provenance(executable, bootstrapped=args.assembler is None)
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     records=[]
@@ -122,7 +140,7 @@ def main():
             records.append(future.result())
             if len(records) % 100 == 0:
                 print(f"Built and checked {len(records)}/{len(targets)} targets", flush=True)
-    package(output, sorted(records, key=lambda record:record["filename"]))
+    package(output, sorted(records, key=lambda record:record["filename"]), provenance)
 
 if __name__ == "__main__":
     main()
