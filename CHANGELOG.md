@@ -1,5 +1,11 @@
 # Changelog
 
+## Field test — 2026-12-20
+
+- The operator reported a successful in-water test of the latest Compasless
+  SROT ESC firmware with the SROT control board. See the
+  [water test record](docs/THRUSTER_QUALIFICATION.md#water-test-record) for scope.
+
 ## 0.4.0 — 2026-11-25
 
 - Make 3D the sole compiled motor operating mode.
@@ -9,7 +15,7 @@
 - Preserve beep, settings-save, EDT, 3D reversal and signal-loss behavior.
 - Use the 16-byte runtime identity Compasless 3D and revision 0.4.
 - Check compiled policy paths, protected source modules and complete image hashes.
-- Rebuild all separate hardware targets; hardware qualification remains pending.
+- Rebuild all separate hardware targets.
 - The inherited 3D performance issue is unresolved.
 
 ## 0.3.0 — 2026-11-24

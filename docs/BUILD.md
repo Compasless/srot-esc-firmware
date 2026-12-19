@@ -53,4 +53,6 @@ confirm that the execution checks reject them independently of file fingerprints
 
 The checker is a software model of the exercised instruction subset. It does not
 simulate power electronics, instruction timing, a motor or the physical input link.
-Hardware and water qualification remain pending.
+The [water test record](THRUSTER_QUALIFICATION.md#water-test-record) tracks field
+evidence separately. The build manifest's `hardware_qualified` field remains
+`false` while qualification against the acceptance criteria is pending.

@@ -2,6 +2,19 @@
 
 Reviewed source: [`Compasless/srot-esc-firmware@35ba14dc82552187a7e480828ea9adf29e3837b0`](https://github.com/Compasless/srot-esc-firmware/tree/35ba14dc82552187a7e480828ea9adf29e3837b0), 2026-11-30. This is a test and implementation plan; no ESC was flashed or energized during this review.
 
+## Water test record
+
+On **2026-12-20**, the operator reported a successful in-water test with the
+latest Compasless SROT ESC firmware and the SROT control board. The operator
+reported normal operation during the session. The latest published release at
+the time was v0.4.0.
+
+The exact flashed HEX, target, digest, ESC channels and settings, board firmware
+revision, and run log are pending. The reported result covers the setup used
+during that session. Individual results for loaded reversal, RPM telemetry and
+temperature are still undocumented. Earlier Mongla runs documented with Bluejay
+v0.21.0 serve as separate baseline evidence.
+
 ## Release identity and what the source establishes
 
 The repository identifies v0.4.0 as a development prerelease. The fixed-3D changes do not establish improved thrust, reversal, efficiency, or thermal performance. `docs/COMPATIBILITY.md` explicitly retains the upstream Bluejay v0.21.0 3D performance concern and states that hardware qualification is pending. Treat the exact target image and the measured ESC/motor/propeller assembly as the qualification unit.

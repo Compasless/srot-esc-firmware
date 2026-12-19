@@ -1,7 +1,9 @@
 # Hardware and qualification
 
 SROT ESC v0.4.0 is a development prerelease for reversible AUV/ROV thrusters.
-No ESC has been flashed or hardware-qualified as part of this release.
+The operator reported a successful in-water test with the latest Compasless
+firmware and the SROT control board on 2026-12-20. The [water test record](THRUSTER_QUALIFICATION.md#water-test-record)
+describes the scope. Full hardware qualification is still pending.
 
 ## Separate target files
 
@@ -56,9 +58,9 @@ and the 84 deadtime-120 targets display UNKNOWN. Both remain locally flashable.
 
 The tested public JavaScript asset is main.8a9bda3f.js (checked 2026-11-25). Its
 application sources and layout definitions match pinned ESC Configurator 0.32.1.
-The tests simulate the 4-way wire protocol, flash memory and readback; physical
-hardware qualification remains pending. See https://github.com/Compasless/srot-esc-configurator and its
-tests/stock-compatibility-results.json for scope and evidence.
+The tests simulate the 4-way wire protocol, flash memory and readback. See the
+[configurator's test results](https://github.com/Compasless/srot-esc-configurator/blob/main/tests/stock-compatibility-results.json)
+for scope and evidence.
 
 The SROT flasher repository and its passthrough firmware are unchanged.
 
@@ -69,7 +71,9 @@ reports performance problems in 3D mode and advises against its use.
 The Compasless changes have not fixed that issue. The 3D-only policy makes this
 an AUV development candidate; it does not make the inherited behavior qualified.
 
-Before operational use, validate safe neutral/arming, blocked rotor protection,
-startup under water load, forward/reverse transitions, signal loss, current and
-temperature limits, RPM telemetry and flasher recovery on the exact hardware.
-No improvement in thrust, efficiency, thermal behavior or reversal has been measured.
+To complete qualification, record the tested image and hardware and measure safe
+neutral and arming, blocked rotor protection, startup under water load,
+forward/reverse transitions, signal loss, current and temperature limits, RPM
+telemetry and flasher recovery. The
+[qualification plan](THRUSTER_QUALIFICATION.md#required-experiments-and-acceptance-evidence)
+lists the evidence each check needs.

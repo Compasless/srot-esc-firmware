@@ -16,10 +16,15 @@ The source, firmware identity and compiled release are maintained here.
 - Modular control, arming, startup, commutation, protection and hardware drivers in `src/`.
 - Separate HEX files for 1,008 layout/MCU/deadtime/PWM combinations.
 
-This is a **development prerelease**. It has been compiled and checked, but has not
-been tested on an ESC or underwater. No measured thrust, efficiency or reversal
-improvement is claimed. The base release reports 3D-mode performance problems;
-that issue remains unresolved. See [compatibility and qualification](docs/COMPATIBILITY.md).
+**Passed an in-water test on SROT hardware on 2026-12-20 (operator report).**
+The operator reported normal operation with the latest Compasless SROT ESC
+firmware and the SROT control board. See the
+[water test record](docs/THRUSTER_QUALIFICATION.md#water-test-record).
+
+The firmware remains a development prerelease. Full hardware qualification is
+pending, including measurement of loaded reversal and thermal behavior. The
+inherited Bluejay v0.21.0 3D performance issue remains open. See
+[hardware compatibility](docs/COMPATIBILITY.md).
 
 ## ESC Configurator
 
