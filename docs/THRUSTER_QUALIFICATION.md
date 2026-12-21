@@ -1,4 +1,4 @@
-# SROT ESC and custom-thruster qualification for the final Mongla build
+# SROT ESC and custom-thruster qualification for the final Arati build
 
 Reviewed source: [`Compasless/srot-esc-firmware@35ba14dc82552187a7e480828ea9adf29e3837b0`](https://github.com/Compasless/srot-esc-firmware/tree/35ba14dc82552187a7e480828ea9adf29e3837b0), 2026-11-30. This is a test and implementation plan; no ESC was flashed or energized during this review.
 
@@ -12,7 +12,7 @@ the time was v0.4.0.
 The exact flashed HEX, target, digest, ESC channels and settings, board firmware
 revision, and run log are pending. The reported result covers the setup used
 during that session. Individual results for loaded reversal, RPM telemetry and
-temperature are still undocumented. Earlier Mongla runs documented with Bluejay
+temperature are still undocumented. Earlier Arati runs documented with Bluejay
 v0.21.0 serve as separate baseline evidence.
 
 ## Release identity and what the source establishes
